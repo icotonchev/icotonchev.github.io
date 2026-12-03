@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>Тончев Ауто – Колата ви. Като нова.</title>
+<link rel="icon" href="icons/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="full/ba1.jpg"><link rel="preload" as="image" href="full/ba2.jpg">
+<style>
+:root{--red:#e4181b;--red2:#ff3b3e;--ink:#fff;--mu:#b9b9c2;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:#000}
+body{background:#000;color:var(--ink);font-family:Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.track{height:760vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.layer{position:absolute;inset:0;will-change:transform,opacity,clip-path}
+.layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.85) 100%)}
+/* светлинна лента */
+.beam{position:absolute;top:-10%;bottom:-10%;width:22vmin;margin-left:-11vmin;pointer-events:none;opacity:0;
+ background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.25) 35%,#fff 50%,rgba(255,255,255,.25) 65%,rgba(255,255,255,0));
+ filter:blur(2px);mix-blend-mode:screen}
+.beam::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(170,200,255,.55),transparent);filter:blur(30px)}
+/* текст */
+.cap{position:absolute;left:6vw;right:6vw;bottom:13vh;z-index:20;pointer-events:none}
+.cap h2{font-family:Unbounded,Onest,sans-serif;font-weight:800;text-transform:uppercase;line-height:.98;letter-spacing:-.01em;font-size:clamp(34px,8.2vw,96px)}
+.cap h2 .o{color:var(--red2)}.cap h2{text-shadow:0 2px 24px rgba(0,0,0,.65)}.cap p{text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.cap h2 .r{color:var(--red2)}
+.cap p{font-weight:600;color:#dcdce2;font-size:clamp(15px,2.1vw,20px);margin-top:14px;max-width:34ch}
+.cap .ln{display:block;overflow:hidden}
+.cap .ln>span{display:inline-block;transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.cap.on .ln>span{transform:none}
+.cap.on .ln:nth-child(2)>span{transition-delay:.08s}
+.cap p{opacity:0;transform:translateY(10px);transition:opacity .6s .25s,transform .6s .25s}
+.cap.on p{opacity:1;transform:none}
+/* горна лента */
+.top{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 14px) 5vw 14px;pointer-events:none}
+.top img{height:38px;pointer-events:auto}
+.skip{pointer-events:auto;color:#fff;text-decoration:none;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 16px;background:rgba(0,0,0,.35);backdrop-filter:blur(8px)}
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--red);z-index:60;width:0}
+.hint{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#e8e8ee;transition:opacity .4s}
+.hint i{width:24px;height:38px;border:2px solid rgba(255,255,255,.8);border-radius:14px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+.tag{position:absolute;z-index:15;top:calc(env(safe-area-inset-top,0px) + 76px);font:800 12px Onest,sans-serif;letter-spacing:.16em;padding:7px 11px;border-radius:8px;transition:opacity .3s}
+.tag.l{left:5vw;background:rgba(0,0,0,.7)}.tag.r{right:5vw;background:var(--red)}
+/* врата */
+.door-wrap{position:absolute;inset:0;perspective:1400px;perspective-origin:30% 50%;z-index:8}
+.door{position:absolute;inset:0;transform-origin:0% 50%;transform-style:preserve-3d;will-change:transform}
+.door .face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;
+ background:
+  radial-gradient(120% 60% at 30% 100%,rgba(228,24,27,.18),transparent 60%),
+  linear-gradient(176deg,#1a1b20 0%,#0b0b0e 46%,#121318 47%,#07070a 100%)}
+.door .glass{position:absolute;left:6%;right:4%;top:7%;height:36%;border-radius:10px 60% 8px 8px / 10px 90% 8px 8px;overflow:hidden;box-shadow:0 0 0 10px #0d0d10,0 0 0 12px #2a2b31;background:#000}
+.door .glass img{width:100%;height:100%;object-fit:cover;filter:brightness(.35) saturate(.6) blur(1.5px);transform:scale(1.15)}
+.door .glass::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,0) 60%,rgba(255,255,255,.08) 72%,rgba(255,255,255,0) 80%)}
+.door .crease{position:absolute;left:0;right:0;top:61%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28) 20%,rgba(255,255,255,.12) 80%,transparent);box-shadow:0 2px 8px rgba(0,0,0,.8)}
+.door .sheen{position:absolute;top:-20%;bottom:-20%;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.10),transparent);transform:skewX(-18deg);animation:sheen 5s ease-in-out infinite}
+@keyframes sheen{0%,40%{left:-40%}80%,100%{left:120%}}
+.door .handle{position:absolute;left:auto;right:16%;top:51%;width:clamp(110px,18vw,190px);height:clamp(22px,3.2vw,30px);border-radius:999px;
+ background:linear-gradient(180deg,#f5f5f8 0%,#9a9ba3 45%,#5e5f66 55%,#d8d9de 100%);box-shadow:0 6px 18px rgba(0,0,0,.7),inset 0 1px 0 #fff;pointer-events:auto;cursor:pointer;border:0}
+.door .handle::after{content:"";position:absolute;inset:-10px;border-radius:999px;border:2px solid var(--red2);opacity:0;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{opacity:.9;transform:scale(.92)}100%{opacity:0;transform:scale(1.35)}}
+.door .edge{position:absolute;top:0;bottom:0;right:0;width:26px;transform-origin:100% 50%;transform:rotateY(90deg);background:linear-gradient(90deg,#222,#3a3a40 50%,#111)}
+.door .logo{position:absolute;right:7%;top:72%;width:min(26vw,170px);opacity:.8}
+.open-btn{position:absolute;z-index:22;left:50%;top:calc(51% + 54px);right:12%;left:auto;transform:none;display:flex;align-items:center;gap:10px;
+ font:800 15px Onest,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--red);border:0;border-radius:999px;padding:16px 26px;cursor:pointer;box-shadow:0 10px 40px rgba(228,24,27,.55);transition:opacity .3s,transform .3s}
+.open-btn svg{width:18px;height:18px}
+.spill{position:absolute;inset:0;z-index:7;pointer-events:none;background:radial-gradient(60% 80% at 20% 50%,rgba(255,240,220,.35),transparent 70%);opacity:0;mix-blend-mode:screen}
+/* финал */
+.fin-cta{position:absolute;z-index:25;left:6vw;bottom:calc(env(safe-area-inset-bottom,0px) + 6vh);display:flex;flex-wrap:wrap;gap:12px;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s;pointer-events:none}
+.fin-cta.on{opacity:1;transform:none;pointer-events:auto}
+.fin-cta a{font:800 15px Onest,sans-serif;text-decoration:none;color:#fff;border-radius:14px;padding:16px 22px}
+.fin-cta .a1{background:var(--red);box-shadow:0 10px 36px rgba(228,24,27,.5)}
+.fin-cta .a2{border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+.xon{opacity:0}#Lf img{object-position:62% 70%}.stage.end .cap{bottom:calc(env(safe-area-inset-bottom,0px) + 6vh + 80px)}
+.stage.lit .xon{animation:xon 1.4s linear forwards}
+@keyframes xon{0%{opacity:0}8%{opacity:.85}12%{opacity:.05}18%{opacity:.95}22%{opacity:.2}32%{opacity:1}38%{opacity:.6}46%,100%{opacity:1}}
+.sparks{position:absolute;inset:0;z-index:12;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.stage.lit .xon{animation:fadeon 1.2s ease forwards}@keyframes fadeon{to{opacity:1}}.door .sheen,.door .handle::after{animation:none}}
+@media(min-width:900px){.cap{bottom:12vh;left:7vw}.cap h2{max-width:14ch}}
+</style></head><body>
+<div class="prog" id="prog"></div>
+<div class="top"><img src="icons/logo-t.png" alt="Tonchev Auto"><a class="skip" href="./">Към сайта ›</a></div>
+
+<div class="track" id="track"><div class="stage" id="stage">
+ <!-- 1-3 боя -->
+ <div class="layer" id="Lb1"><img src="full/ba1.jpg" alt="Боя преди полиране: холограми и драскотини"></div>
+ <div class="layer" id="Lb2"><img src="full/ba2.jpg" alt="Боя след полиране"></div>
+ <div class="beam" id="beam"></div>
+ <canvas class="sparks" id="sp"></canvas>
+ <!-- 4-5 интериор -->
+ <div class="layer" id="Li1"><img src="full/bb1.jpg" alt="Интериор на Honda преди почистване" loading="lazy"></div>
+ <div class="layer" id="Li2"><img src="full/bb2.jpg" alt="Интериор на Honda след почистване" loading="lazy"></div>
+ <div class="spill" id="spill"></div>
+ <div class="door-wrap" id="dw"><div class="door" id="door"><div class="face">
+  <div class="glass"><img src="full/bb1.jpg" alt=""></div><div class="crease"></div><div class="sheen"></div>
+  <button class="handle" id="handle" aria-label="Отвори вратата"></button>
+  <img class="logo" src="icons/logo-t.png" alt=""></div><div class="edge"></div></div></div>
+ <!-- 6 финал -->
+ <div class="layer" id="Lf"><img src="full/hero3.jpg" alt="" style="filter:brightness(.08) saturate(.2)" loading="lazy"><img class="xon" src="full/hero3.jpg" alt="Запалени ксенонови фарове" loading="lazy"></div>
+ <div class="shade"></div>
+ <span class="tag l" id="tL">ПРЕДИ</span><span class="tag r" id="tR">СЛЕД</span>
+ <div class="cap" id="cap"><h2><span class="ln"><span id="h1"></span></span><span class="ln"><span id="h2"></span></span></h2><p id="cp"></p></div>
+ <button class="open-btn" id="ob" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h9l5 5v13"/><path d="M15 13h2"/></svg>Отвори вратата</button>
+ <div class="fin-cta" id="fin"><a class="a1" href="./#rezervacia">Запази час</a><a class="a2" href="./">Влез в сайта</a></div>
+</div></div>
+<div class="hint" id="hint"><i></i>Скролни надолу</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},tr=$("track"),st=$("stage");
+var L={b1:$("Lb1"),b2:$("Lb2"),i1:$("Li1"),i2:$("Li2"),f:$("Lf")},beam=$("beam"),door=$("door"),dw=$("dw"),spill=$("spill"),ob=$("ob"),fin=$("fin"),cap=$("cap");
+var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function cl(x){return x<0?0:x>1?1:x}function seg(p,a,b){return cl((p-a)/(b-a))}function ez(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+var CAPS=[
+ [0,.17,"Донесете я","<span class='o'>каквато е.</span>","Драскотини, холограми, матова боя. Виждали сме всичко."],
+ [.17,.36,"Холограмите","<span class='r'>изчезват.</span>","Машинно полиране, слой по слой."],
+ [.36,.47,"Блясък.","<span class='o'>Огледален.</span>","А керамиката го пази 5–10 години."],
+ [.47,.66,"А вътре?","<span class='r'>Отвори вратата.</span>",""],
+ [.66,.84,"Прахът","<span class='o'>изчезва.</span>","Седалки, стелки, табло, стъкла. Детайлно."],
+ [.84,1.01,"Ключовете обратно.","<span class='r'>Като нова.</span>","Детайлинг и автосервиз · Пловдив"]];
+var cur=-1;
+function setCap(i){if(i===cur)return;cur=i;cap.classList.remove("on");var c=CAPS[i];setTimeout(function(){$("h1").textContent=c[2];$("h2").innerHTML=c[3];$("cp").textContent=c[4];$("cp").style.display=c[4]?"":"none";void cap.offsetWidth;cap.classList.add("on")},cur===i&&cap.dataset.f?220:40);cap.dataset.f=1}
+/* искри при полирането */
+var cv=$("sp"),cx=cv.getContext("2d"),P=[],dpr=Math.min(2,devicePixelRatio||1);
+function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener("resize",rs);
+function spawn(x,n){for(var i=0;i<n;i++)P.push({x:x+(Math.random()-.5)*40,y:Math.random()*innerHeight,vx:(Math.random()-.5)*1.2,vy:-Math.random()*1.4-.2,l:1,r:Math.random()*2+.6})}
+var lastP=0,lit=false;
+function frame(){var r=tr.getBoundingClientRect(),max=tr.offsetHeight-innerHeight,p=cl(-r.top/max);
+ $("prog").style.width=(p*100)+"%";$("hint").style.opacity=p>.02?0:1;
+ for(var i=0;i<CAPS.length;i++)if(p>=CAPS[i][0]&&p<CAPS[i][1]){setCap(i);break}
+ var W=innerWidth;
+ /* 1: бавно приближаване на мръсната боя */
+ var a=seg(p,0,.17);L.b1.style.transform="scale("+(1.12-.06*a)+")";
+ /* 2: светлинна лента открива полираната боя */
+ var b=ez(seg(p,.17,.34));var x=b*W;
+ L.b2.style.clipPath="inset(0 "+(100-b*100)+"% 0 0)";L.b2.style.webkitClipPath=L.b2.style.clipPath;
+ L.b2.style.transform="scale("+(1.06-.06*seg(p,.17,.47))+")";
+ beam.style.left=x+"px";beam.style.opacity=(b>0&&b<1)?1:0;
+ if(b>0&&b<1&&Math.abs(p-lastP)>0.0005&&!RM)spawn(x,3);
+ $("tL").style.opacity=(p>.03&&p<.36)?1:0;$("tR").style.opacity=(b>.15&&p<.36)?1:0;
+ /* 3: блясък + затъмняване към вратата */
+ var c=seg(p,.40,.48);var bo=1-c;L.b1.style.opacity=bo;L.b2.style.opacity=bo;
+ /* 4: врата */
+ var dIn=seg(p,.44,.50),dOpen=ez(seg(p,.53,.65));
+ dw.style.opacity=dIn;dw.style.visibility=dIn>0&&dOpen<1?"visible":"hidden";
+ door.style.transform="rotateY("+(-108*dOpen)+"deg)";
+ L.i1.style.opacity=dIn;L.i1.style.transform="scale("+(1.25-.25*ez(seg(p,.53,.70)))+")";
+ spill.style.opacity=Math.sin(Math.PI*cl(dOpen))*.9;
+ var showBtn=p>.47&&p<.56;ob.style.opacity=showBtn?1:0;ob.style.pointerEvents=showBtn?"auto":"none";
+ /* 5: почистване на интериора */
+ var e=ez(seg(p,.68,.82));L.i2.style.opacity=dIn;
+ L.i2.style.clipPath="inset(0 "+(100-e*100)+"% 0 0)";L.i2.style.webkitClipPath=L.i2.style.clipPath;L.i2.style.transform=L.i1.style.transform;
+ if(e>0&&e<1){beam.style.left=(e*W)+"px";beam.style.opacity=1;if(Math.abs(p-lastP)>0.0005&&!RM)spawn(e*W,3)}
+ var io=1-seg(p,.84,.88);L.i1.style.opacity=Math.min(dIn,io);L.i2.style.opacity=Math.min(dIn,io);
+ /* 6: финал – фаровете палят */
+ var f=seg(p,.84,.88);L.f.style.opacity=f;L.f.style.transform="scale("+(1.1-.1*seg(p,.84,1))+")";
+ if(f>=1&&!lit){lit=true;st.classList.add("lit")}if(f<.5&&lit){lit=false;st.classList.remove("lit")}
+ fin.classList.toggle("on",p>.9);st.classList.toggle("end",p>.84);
+ var showTags=p<.36;$("tL").textContent="ПРЕДИ";
+ if(p>.66&&p<.84){$("tL").style.opacity=1;$("tR").style.opacity=e>.15?1:0}
+ lastP=p}
+function draw(){cx.clearRect(0,0,innerWidth,innerHeight);for(var i=P.length-1;i>=0;i--){var q=P[i];q.x+=q.vx;q.y+=q.vy;q.l-=.025;if(q.l<=0){P.splice(i,1);continue}
+ cx.globalAlpha=q.l;cx.fillStyle="#fff";cx.beginPath();cx.arc(q.x,q.y,q.r,0,6.283);cx.fill();cx.globalAlpha=q.l*.4;cx.fillStyle="#bcd2ff";cx.beginPath();cx.arc(q.x,q.y,q.r*3,0,6.283);cx.fill()}cx.globalAlpha=1}
+var ticking=false;function loop(){frame();draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+function goTo(pp,dur){var max=tr.offsetHeight-innerHeight,y0=scrollY,y1=tr.offsetTop+pp*max,t0=performance.now();dur=RM?1:dur;
+ (function s(n){var k=cl((n-t0)/dur);scrollTo(0,y0+(y1-y0)*ez(k));if(k<1)requestAnimationFrame(s)})(t0)}
+ob.onclick=function(){goTo(.70,2200)};$("handle").onclick=function(){goTo(.70,2200)};
+})();
+</script></body></html>
