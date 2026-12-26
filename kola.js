@@ -1,14 +1,14 @@
 /* „Вашата кола“: посетителят пише колата си, измива я, полира я и слага керамика. Нищо не се праща никъде. */
 (function(){
 "use strict";
-var home=document.getElementById("v-nachalo"),hero=home&&home.querySelector(".ad");if(!hero)return;
+var home=document.getElementById("v-nachalo"),view=document.getElementById("v-detailing"),spot=view&&view.querySelector("section");if(!spot)return;
 var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var css=".vk{position:relative;padding:64px 0 56px;background:radial-gradient(90% 60% at 50% 100%,#1b0506 0,transparent 70%),#050506;border-bottom:1px solid var(--ln);overflow:hidden}"
 +".vk h2{font-size:clamp(28px,5.4vw,52px)!important;letter-spacing:-.02em;max-width:16ch}.vk h2 em{font-style:normal;color:var(--red2)}"
-+"@media(max-width:859px){.vk>.w{display:flex;flex-direction:column}.vkf{order:9;margin:26px 0 0!important}.vk .lead{margin-bottom:18px}}.vk .lead{max-width:none}.ad .hk+.btns .ghost{background:rgba(0,0,0,.66)}"
++"@media(max-width:859px){.vk>.w{display:flex;flex-direction:column}.vkf{order:9;margin:26px 0 0!important}.vk .lead{margin-bottom:18px}}.vk .lead{max-width:none}"
 +".vkf{display:grid;gap:14px;margin:0 0 18px}.vkf label{display:block;font-weight:600;font-size:15px;margin-bottom:7px}"
-+".vkf input,.hki{width:100%;min-height:54px;border-radius:12px;border:2px solid #3a3a42;background:#0c0c0e;color:#fff;font:600 18px 'Onest',sans-serif;padding:0 16px}.vkf input:focus,.hki:focus{border-color:var(--red2);outline:none}"
-+".vkf input::placeholder,.hki::placeholder{color:#85858f;font-weight:500}"
++".vkf input{width:100%;min-height:54px;border-radius:12px;border:2px solid #3a3a42;background:#0c0c0e;color:#fff;font:600 18px 'Onest',sans-serif;padding:0 16px}.vkf input:focus:focus{border-color:var(--red2);outline:none}"
++".vkf input::placeholder::placeholder{color:#85858f;font-weight:500}"
 +".vkt{display:flex;flex-wrap:wrap;gap:6px}.vkt button{min-height:44px;padding:0 13px;border-radius:999px;border:2px solid var(--ln);background:#0c0c0e;color:#fff;font:600 15px 'Onest',sans-serif;cursor:pointer}.vkt button[aria-pressed=true]{background:var(--red);border-color:var(--red)}"
 +".vkc{display:flex;flex-wrap:wrap;gap:6px}.vkc button{width:44px;height:44px;border-radius:50%;border:3px solid #050506;box-shadow:0 0 0 2px #35353c;cursor:pointer;padding:0}.vkc button[aria-pressed=true]{box-shadow:0 0 0 3px #fff}"
 +"@media(min-width:860px){.vkf{grid-template-columns:1fr 1.62fr 1.15fr;gap:22px;align-items:end}}"
@@ -18,11 +18,9 @@ var css=".vk{position:relative;padding:64px 0 56px;background:radial-gradient(90
 +".vkh{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(0,0,0,.72);border:1px solid #3a3a42;border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px;white-space:nowrap;pointer-events:none;transition:opacity .4s}"
 +".vkp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 0;padding:0;list-style:none}.vkp li{position:relative;font-weight:600;font-size:15px;color:#85858f;padding-top:12px;transition:color .3s}.vkp li::before,.vkp i{content:'';position:absolute;left:0;top:0;height:4px;border-radius:4px;width:100%;background:#26262c}.vkp i{width:0;background:var(--red2)}.vkp li.on{color:#fff}.vkp li.ok{color:#fff}.vkp li.ok i{width:100%!important;background:#2fbf71}"
 +".vkd{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;justify-content:space-between;margin-top:22px;min-height:54px}.vkd p{margin:0;font-size:18px;font-weight:600;max-width:46ch}.vkd p small{display:block;font-weight:400;font-size:15px;color:var(--mu);margin-top:4px}"
-+".hk{display:flex;gap:8px;max-width:520px;margin:0 0 16px}.hk .hki{flex:1;min-width:0;background:rgba(0,0,0,.62);border-color:#55555e}.hk .btn{flex:none;padding:0 20px}"
-+".ad h1.kn{max-width:15ch;overflow-wrap:anywhere}"
 +".promos.p5 .promo{min-width:0}@media(min-width:1000px){.promos.p5{grid-template-columns:repeat(5,1fr)}.promos.p5 .promo{padding:20px 18px}.promos.p5 .promo b{font-size:23px}}";
 var se=document.createElement("style");se.textContent=css;document.head.appendChild(se);
-var pr=home.querySelector(".promos");if(pr&&pr.children.length===5)pr.classList.add("p5");
+var pr=home&&home.querySelector(".promos");if(pr&&pr.children.length===5)pr.classList.add("p5");
 
 var TYPES=[["sedan","Седан"],["hatch","Хечбек"],["wagon","Комби"],["suv","Джип"],["coupe","Купе"]];
 var COL=[["#0d0e12","Черна"],["#dfe2e6","Бяла"],["#8a9099","Сива"],["#c4151b","Червена"],["#153e8f","Синя"],["#14513a","Зелена"]];
@@ -37,7 +35,7 @@ sec.innerHTML='<div class="w"><h2 id="vkt">Измийте колата си <em>
 +'<div class="vks" id="vks"><canvas id="vkc" role="img" aria-label="Кола, която се измива, полира и покрива с керамика"></canvas><span class="vkh" id="vkh"></span></div>'
 +'<ol class="vkp" id="vkp"><li class="on"><i></i>1. Измиване</li><li><i></i>2. Полиране</li><li><i></i>3. Керамика</li></ol>'
 +'<div class="vkd" id="vkd"><p id="vkm" aria-live="polite"></p><div class="btns" id="vkb"></div></div></div>';
-hero.after(sec);
+spot.before(sec);
 var $=function(i){return document.getElementById(i)},box=$("vks"),cv=$("vkc"),x=cv.getContext("2d");
 var W=0,H=0,k=1,ox=0,oy=0,dpr=1;/* k: мащаб от чертежа (1000 x 470) към платното */
 var bg,clean,dull,mud,wmask;/* слоеве */
@@ -198,20 +196,17 @@ sec.addEventListener("click",function(e){var b=e.target.closest("button,a");if(!
  else if(b.id==="vka"){touched=true;auto=true;last=null}
  else if(b.id==="vkr"){touched=true;reset();box.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"})}});
 /* ---------- името на колата навсякъде ---------- */
-var h1=hero.querySelector("h1"),h0=h1.innerHTML,btns=hero.querySelector(".btns"),cr=$("cr"),own=false;
-var hk=document.createElement("form");hk.className="hk";hk.innerHTML='<input class="hki" id="hki" type="text" maxlength="22" autocomplete="off" aria-label="Каква кола карате?" placeholder="Каква кола карате?"><button class="btn" type="submit">Измий я</button>';btns.before(hk);
-var hf=btns.querySelector(".btn");if(hf)hf.classList.add("ghost");
+var cr=$("cr"),own=false;
 if(cr)cr.addEventListener("input",function(e){if(e.isTrusted)own=true});
 function guess(n){n=n.toLowerCase();if(/комби|avant|авант|touring|туринг|variant|вариант|caravan/.test(n))return"wagon";if(/джип|\bx[1-7]\b|х[1-7]\b|\bq[2-8]\b|tiguan|тигуан|touareg|туарег|qashqai|кашкай|rav ?4|cr-?v|tucson|туксон|sportage|спортидж|duster|дъстър|jeep|kuga|куга/.test(n))return"suv";if(/golf|голф|polo|поло|corsa|корса|astra|астра|clio|клио|fiesta|фиеста|focus|фокус|yaris|ярис|\bi[23]0\b|\ba3\b|\b[23]0[678]\b|punto|пунто|ibiza|fabia/.test(n))return"hatch";if(/coupe|купе|\btt\b|e92|celica|mustang/.test(n))return"coupe";return""}
-function name(v,from){S.name=v.replace(/\s+/g," ").trim();if(from!=="v")$("vkn").value=v;if(from!=="h")$("hki").value=v;
- if(S.name){h1.textContent="";h1.append(S.name+".",document.createElement("br"),"Като нова кола.");h1.classList.add("kn");var t=$("vkt");t.textContent="";t.append("Измийте ");var m=document.createElement("em");m.textContent=S.name+".";t.appendChild(m)}
- else{h1.innerHTML=h0;h1.classList.remove("kn");$("vkt").innerHTML="Измийте колата си <em>тук.</em>"}
+function name(v){S.name=v.replace(/\s+/g," ").trim();
+ if(S.name){var t=$("vkt");t.textContent="";t.append("Измийте ");var m=document.createElement("em");m.textContent=S.name+".";t.appendChild(m)}
+ else{$("vkt").innerHTML="Измийте колата си <em>тук.</em>"}
  if(cr&&!own){cr.value=S.name;cr.dispatchEvent(new Event("input",{bubbles:true}))}
  var g=guess(S.name);if(g&&g!==S.type&&!S.pick){S.type=g;[].forEach.call(sec.querySelectorAll("[data-t]"),function(y){y.setAttribute("aria-pressed",y.dataset.t===g)});reset()}
  if(S.done)ui()}
 sec.addEventListener("click",function(e){if(e.target.closest("[data-t]"))S.pick=true});
-$("vkn").addEventListener("input",function(){name(this.value,"v")});$("hki").addEventListener("input",function(){name(this.value,"h")});
-hk.addEventListener("submit",function(e){e.preventDefault();$("hki").blur();box.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"})});
+$("vkn").addEventListener("input",function(){name(this.value)});
 /* ---------- пускане ---------- */
 var lw=0;function size(){var r=box.getBoundingClientRect();if(r.width&&Math.abs(r.width-lw)>2){lw=r.width;reset()}}
 if(window.ResizeObserver)new ResizeObserver(size).observe(box);else addEventListener("resize",size);
