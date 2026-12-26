@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>BarberShop TodorovTrend</title>
+<meta name="theme-color" content="#0e0c0d">
+<meta name="description" content="Бръснарницата на Георги Тодоров в Кършияка. Фейд, коса и брада. Избери услуга, ден и час и запази час онлайн.">
+<meta name="robots" content="noindex"><link rel="manifest" href="/m.json"><link rel="apple-touch-icon" href="/i1.png"><link rel="icon" href="/i1.png"><meta name="apple-mobile-web-app-title" content="TodorovTrend"><meta property="og:title" content="BarberShop TodorovTrend"><meta property="og:description" content="Запази час онлайн. Кършияка, Пловдив."><meta property="og:image" content="https://todorovtrend.pages.dev/og.jpg"><link rel="stylesheet" href="/f.css?v=1"><style>
+:root{color-scheme:dark;--hair:#0e0c0d;--skin:#dc9d78;--bone:#f4efe6;--ink:#151213;--blue:#c8102e;--deep:#063a86;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{background:var(--hair);color:var(--bone);font:500 18px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.x{font-family:"Sofia Sans Extra Condensed",Impact,sans-serif;font-weight:900;line-height:.86;text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(68px,11vw,168px)}a{color:inherit}button{font:inherit;color:inherit}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid #6fb8ff;outline-offset:3px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;border:0;border-radius:999px;background:var(--bone);color:var(--ink);font-weight:800;font-size:18px;text-decoration:none;cursor:pointer;white-space:nowrap;min-width:max-content;transition:transform .35s var(--ease),background .25s}
+.b:hover{transform:scale(1.04)}.b:active{transform:scale(.97)}.b.blue{background:var(--blue);color:#fff}.b.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.b[disabled]{opacity:.5}
+
+/* начало */
+#top{position:relative;height:100svh;min-height:620px;max-height:1200px;overflow:hidden;background:#08080a;touch-action:pan-y;user-select:none;-webkit-user-select:none;color:#fff}
+#pole{position:absolute;inset:0;width:100%;height:100%}
+#top.nogl{background:repeating-linear-gradient(-35deg,#c30d22 0 60px,#f6f1e8 60px 120px,#0d3390 120px 180px,#f6f1e8 180px 240px)}#top.nogl #pole{display:none}
+.st{position:absolute;z-index:3;top:0;padding:22px 0 46px;background:linear-gradient(rgba(8,8,10,.82),transparent);left:0;right:0;font-weight:800;font-size:17px;opacity:0;transition:opacity .8s .5s}.st .w{display:flex;justify-content:space-between;gap:16px}.st a{text-decoration:none}
+.tt{position:absolute;z-index:2;inset:0;display:flex;align-items:center;pointer-events:none}
+.tt h1{font-size:min(19.4vw,35vh);line-height:.78;letter-spacing:-.012em}
+.tt h1 span{display:block;overflow:hidden;padding:.05em .06em .05em 0;margin:-.065em 0}.tt h1 b{display:block;font-weight:900;transform:translateY(108%);transition:transform 1s var(--ease)}.tt h1 span+span b{transition-delay:.12s}
+.tt p{font-size:clamp(20px,1.75vw,26px);line-height:1.35;max-width:23em;margin:26px 0 28px}.tt p,.tt .cta{opacity:0;transform:translateY(22px);transition:opacity .7s .5s,transform .9s .5s var(--ease)}.tt .cta{transition-delay:.62s}
+.cta{display:flex;gap:12px;flex-wrap:wrap;pointer-events:auto}.tt .b{min-height:68px;font-size:21px;padding:0 34px}
+#top.go .st,#top.go .tt p,#top.go .tt .cta{opacity:1;transform:none}#top.go h1 b{transform:none}
+@media(max-width:860px){.tt{align-items:end;padding-bottom:max(26px,env(safe-area-inset-bottom));background:linear-gradient(transparent 42%,rgba(8,8,10,.72) 66%,#08080a)}.tt h1{font-size:min(29.2vw,18.5vh)}.tt p{font-size:19px;margin:14px 0 18px}.tt .b{flex:1;padding:0 12px}}
+@media(max-width:420px){.st{font-size:16px}}
+
+/* лентата от стълба */
+.stripe{position:relative;height:clamp(30px,3.6vw,48px);overflow:hidden;background:#111}.stripe::before{content:"";position:absolute;inset:0 -340px 0 0;background:repeating-linear-gradient(-58deg,#b90d20 0 35.5px,#f4efe6 36.5px 71.5px,#0d3390 72.5px 107.5px,#f4efe6 108.5px 143.5px,#b90d20 144px);animation:sr 5s linear infinite;will-change:transform}.stripe::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.62),rgba(255,255,255,.5) 20%,rgba(255,255,255,.04) 36%,rgba(0,0,0,.1) 62%,rgba(0,0,0,.68))}
+@keyframes sr{to{transform:translateX(-169.8px)}}
+
+/* лента */
+#bar{position:fixed;z-index:50;left:50%;bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding:7px;border-radius:999px;background:#0e0c0d;color:var(--bone);box-shadow:0 0 0 1.5px rgba(241,235,226,.22),0 14px 40px rgba(0,0,0,.4);transform:translate(-50%,170%);transition:transform .6s var(--ease);white-space:nowrap}
+#bar.on{transform:translate(-50%,0)}#bar .x{font-size:27px;text-decoration:none}#bar .b{min-height:54px;padding:0 24px;font-size:18px}#bar .b.line{box-shadow:none}
+#bar nav{display:flex;gap:20px;font-weight:800;font-size:16px}#bar nav a{text-decoration:none}@media(max-width:700px){#bar nav{display:none}}
+
+/* цени */
+#uslugi{position:relative;background:var(--bone);color:var(--ink);padding:clamp(76px,9vw,130px) 0 clamp(80px,10vw,140px)}
+.fringe{position:absolute;left:0;right:0;top:-6px;height:96px;background-repeat:repeat-x;background-size:auto 96px;pointer-events:none;z-index:2}
+#menu{margin-top:44px}
+.r{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 20px;min-height:clamp(104px,11vw,148px);text-decoration:none;overflow:hidden;border-bottom:2px solid var(--ink)}
+.r>span{padding-block:14px 10px}.r .x{font-size:clamp(46px,7.4vw,108px);transition:transform .5s var(--ease)}.r small{display:block;font-size:17px;font-weight:800;color:#6c5d55;margin-top:4px}
+.r .p{font-size:clamp(58px,8.4vw,124px)}@media(hover:hover){.r:hover .n{transform:translateX(18px)}.r:hover .p{color:var(--blue)}}.r:active .p{color:var(--blue)}
+.fur{position:absolute;inset:-2px 0;background-color:#100d0e;background-size:auto 100%;clip-path:inset(0 0 0 0);will-change:clip-path}
+.mow{position:absolute;top:50%;left:0;width:var(--mw);height:calc(var(--mw)*2);--mw:clamp(84px,9vw,124px);margin:calc(var(--mw)*-.125) 0 0 calc(var(--mw)*-.5);background-size:100% 100%;transform:rotate(90deg);transform-origin:50% 6.25%;will-change:transform;opacity:0}
+.r.on .fur{clip-path:inset(0 0 0 var(--go));transition:clip-path 1.25s var(--dl,0s) cubic-bezier(.45,.05,.5,.95)}.r.on .mow{opacity:1;transform:translateX(var(--go)) rotate(90deg);transition:transform 1.25s var(--dl,0s) cubic-bezier(.45,.05,.5,.95)}
+.ld{font-size:clamp(21px,2vw,26px);margin-top:20px}#uslugi h2{font-size:clamp(62px,9.4vw,144px)}.nt{margin-top:18px;font-size:16px;color:#6c5d55}
+
+/* запазване: синята течност за гребените */
+#zapis{position:relative;background:radial-gradient(90% 60% at 85% 12%,#13255c 0,transparent 70%),radial-gradient(80% 50% at 0 100%,#4d0a16 0,transparent 70%),#08080a;padding:clamp(80px,9vw,130px) 0 clamp(90px,10vw,140px);color:#fff;overflow:hidden}#zapis .w{position:relative;z-index:2;max-width:860px}
+#panel{background:var(--bone);color:var(--ink);border-radius:26px;padding:clamp(20px,3.4vw,44px);max-width:860px;margin-top:36px;min-height:420px;box-shadow:0 30px 70px rgba(0,0,0,.5);outline:0;scroll-margin-top:6px;font-size:20px}
+#panel h3{font-size:clamp(46px,5.6vw,68px);margin-bottom:22px}
+.tp{display:flex;align-items:center;gap:14px;margin-bottom:20px;font-weight:800;min-height:52px;line-height:1.25}#back{min-height:52px;padding:0 20px 0 14px;border-radius:999px;border:0;background:#ddd2c4;color:var(--ink);cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.in{animation:pin .45s var(--ease)}@keyframes pin{from{opacity:0;transform:translateX(26px)}}
+.o{border:0;background:#e0d6c9;color:var(--ink);border-radius:16px;cursor:pointer;transition:background .2s,color .2s,transform .3s var(--ease);font-weight:800}@media(hover:hover){.o:hover{background:var(--blue);color:#fff}}.o:active{transform:scale(.97);background:var(--blue);color:#fff}
+.ls{display:grid;gap:10px}.ls .o{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:74px;padding:12px 22px;text-align:left;font-size:23px;line-height:1.2}.ls .o span:last-child{text-align:right;flex:none}.ls .x{font-size:44px}.ls small{font-size:18px;font-weight:500}
+.gl{font-weight:800;margin:24px 0 10px;font-size:22px}.ts{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}.ts .o{min-height:66px;font-size:24px;font-variant-numeric:tabular-nums}
+label{display:block;font-weight:800;margin:0 0 8px;font-size:22px}.f{margin-bottom:22px}input{width:100%;font:800 24px "Sofia Sans",sans-serif;color:var(--ink);background:#fff;border:3px solid #a89787;border-radius:16px;min-height:70px;padding:10px 20px}input:focus{outline:0;border-color:var(--blue)}
+.err{color:#b3122a;font-weight:800;min-height:1.6em}#panel .b{min-height:74px;font-size:22px}#panel form .b,.ok .b{width:100%}.mo{margin-top:12px;width:100%}#panel #rmsg{font-size:20px;margin:14px 4px 6px}
+.ok .x{font-size:clamp(64px,9vw,112px);display:block;margin-bottom:18px}.ok p{font-size:24px;line-height:1.35;margin-bottom:26px}.ok .cta{pointer-events:auto}
+.tl{margin-top:30px;font-size:22px}.tl a{font-weight:800;display:inline-block}
+
+/* къде */
+#info{position:relative;background-color:var(--bone);color:var(--ink);padding:clamp(80px,9vw,130px) 0}
+.ig{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:50px 70px;margin-top:0}@media(max-width:860px){.ig{grid-template-columns:1fr}}
+#info .cta{margin-top:34px}#info .b{background:var(--ink);color:var(--bone)}#info .b.line{background:none;color:var(--ink)}
+.hr div{display:flex;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:2px solid rgba(21,18,19,.35);font-weight:800;font-size:19px}.hr div.t{color:#fff;background:var(--ink);margin-inline:-16px;padding-inline:16px;border-radius:12px;border-color:transparent}.hr b{white-space:nowrap;font-variant-numeric:tabular-nums}
+footer{position:relative;background-color:#08080a;padding:60px 0 120px;overflow:hidden}
+footer .x{font-size:17.6vw;color:var(--bone);text-align:center;white-space:nowrap;line-height:.8}footer .w{display:flex;justify-content:space-between;gap:10px 30px;flex-wrap:wrap;margin-top:34px;font-size:16px}
+</style></head><body>
+<header id="top"><canvas id="pole" aria-hidden="true"></canvas>
+<div class="st"><div class="w"><span id="openNow"></span><a href="tel:+359897254725">0897 254 725</a></div></div>
+<div class="tt"><div class="w"><h1 aria-label="Todorov Trend"><span><b>Todorov</b></span><span><b>Trend</b></span></h1><p>Бръснарницата на Георги „Kochano“ Тодоров в Кършияка, Пловдив.</p><div class="cta"><a class="b blue" href="#uslugi">Запази час</a><a class="b line" href="tel:+359897254725">Обади се</a></div></div></div></header>
+<div class="stripe" aria-hidden="true"></div>
+
+<section id="uslugi"><div class="w"><h2>Какво ще правим?</h2><p class="ld">Натисни услугата и избери кога да дойдеш.</p><div id="menu"></div><p class="nt">Цените са примерни до потвърждение от салона.</p></div></section>
+
+<div class="stripe" aria-hidden="true"></div>
+<section id="zapis"><div class="w"><h2>Кога да дойдеш?</h2><div id="panel" tabindex="-1"></div><p class="tl">По-лесно ти е по телефона? <a href="tel:+359897254725">Обади се на 0897 254 725</a></p></div></section>
+
+<section id="info"><div class="w ig"><div><h2>Иван Рилски 54</h2><p style="margin-top:20px;font-size:21px">Кв. Кършияка, Пловдив</p><div class="cta"><a class="b" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D1%83%D0%BB.+%D0%98%D0%B2%D0%B0%D0%BD+%D0%A0%D0%B8%D0%BB%D1%81%D0%BA%D0%B8+54+%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2">Покажи пътя</a><a class="b line" href="tel:+359897254725">Обади се</a><a class="b line" target="_blank" rel="noopener" href="https://www.tiktok.com/@georgi.todorov">TikTok</a></div></div>
+<div><div class="hr" id="hrs"></div><p class="nt">Графикът извън празниците е примерен.</p></div></div></section>
+<div class="stripe" aria-hidden="true"></div>
+<footer><div class="x" aria-hidden="true">TodorovTrend</div><div class="w"><span>© 2026 BarberShop TodorovTrend</span><span>Ул. „Иван Рилски“ 54, Пловдив</span><a href="tel:+359897254725">0897 254 725</a></div></footer>
+<div id="bar"><a class="b line" href="tel:+359897254725">Обади се</a><a class="b blue" href="#uslugi">Запази час</a></div>
+<script src="/pole.js?v=1"></script>
+<script>
+const $=i=>document.getElementById(i);
+function drawClip(x,on){
+ const body=()=>{x.beginPath();x.moveTo(-27,24);x.bezierCurveTo(-30,48,-35,62,-34,92);x.bezierCurveTo(-33,120,-27,140,-27,168);x.bezierCurveTo(-27,200,-22,217,0,217);x.bezierCurveTo(22,217,27,200,27,168);x.bezierCurveTo(27,140,33,120,34,92);x.bezierCurveTo(35,62,30,48,27,24);x.closePath()};
+ x.save();x.shadowColor="rgba(0,0,0,.5)";x.shadowBlur=22;x.shadowOffsetX=8;x.shadowOffsetY=12;
+ let g=x.createLinearGradient(-35,0,35,0);[[0,"#050506"],[.07,"#2c2d31"],[.13,"#8d9097"],[.17,"#3a3c41"],[.3,"#17181a"],[.62,"#0d0e10"],[.86,"#1d1e21"],[.95,"#4b4d53"],[1,"#0a0a0b"]].forEach(a=>g.addColorStop(...a));x.fillStyle=g;body();x.fill();x.restore();
+ x.save();body();x.clip();g=x.createLinearGradient(0,20,0,217);g.addColorStop(0,"rgba(255,255,255,.10)");g.addColorStop(.35,"rgba(255,255,255,0)");g.addColorStop(.8,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.65)");x.fillStyle=g;x.fillRect(-40,20,80,200);
+ /* релефна дръжка */
+ for(let a=0;a<17;a++)for(let b=-3;b<=3;b++){const X=b*5.6+(a%2?2.8:0),Y=122+a*3.9;if(Math.abs(X)>17)continue;x.fillStyle="rgba(0,0,0,.75)";x.beginPath();x.arc(X,Y,1.25,0,7);x.fill();x.fillStyle="rgba(255,255,255,.13)";x.beginPath();x.arc(X+.35,Y+.75,.8,0,7);x.fill()}
+ x.restore();
+ /* метална глава */
+ g=x.createLinearGradient(-32,0,32,0);[[0,"#5d6066"],[.1,"#c9ccd1"],[.22,"#ffffff"],[.34,"#b9bdc3"],[.52,"#e6e8eb"],[.7,"#9a9ea5"],[.88,"#d9dce0"],[1,"#54575d"]].forEach(a=>g.addColorStop(...a));
+ x.fillStyle="#191a1c";for(let i=0;i<25;i++){const X=-29+i*2.36;x.beginPath();x.moveTo(X,2);x.lineTo(X+.55,-6.4);x.lineTo(X+1.1,-6.4);x.lineTo(X+1.7,2);x.fill()}
+ x.fillStyle=g;for(let i=0;i<29;i++){const X=-31+i*2.15;x.beginPath();x.moveTo(X,4);x.lineTo(X+.45,-8.6);x.lineTo(X+.95,-9.2);x.lineTo(X+1.45,-8.6);x.lineTo(X+1.95,4);x.fill()}
+ x.beginPath();x.moveTo(-31.5,3);x.lineTo(31.5,3);x.lineTo(30.5,13);x.lineTo(28,26);x.quadraticCurveTo(0,30,-28,26);x.lineTo(-30.5,13);x.closePath();x.fill();
+ x.fillStyle="rgba(20,22,26,.6)";x.fillRect(-30.6,11.6,61.2,1);x.fillStyle="rgba(255,255,255,.7)";x.fillRect(-30.6,12.6,61.2,.6);
+ for(const X of [-17,17]){x.fillStyle="#70747b";x.beginPath();x.arc(X,19.5,3,0,7);x.fill();x.fillStyle="#e9ebee";x.beginPath();x.arc(X-.3,19.2,2.5,0,7);x.fill();x.strokeStyle="#3b3e44";x.lineWidth=.8;x.beginPath();x.moveTo(X-1.8,20.6);x.lineTo(X+1.3,17.9);x.stroke()}
+ /* бутон и надпис */
+ x.fillStyle="#000";x.beginPath();x.roundRect(-6,52,12,30,6);x.fill();g=x.createLinearGradient(-5,0,5,0);g.addColorStop(0,"#54575e");g.addColorStop(.4,"#dfe1e5");g.addColorStop(1,"#6b6e75");x.fillStyle=g;x.beginPath();x.roundRect(-4.6,on?53.5:66,9.2,14.5,4.6);x.fill();
+ x.fillStyle=on?"#ff4a5c":"#23262b";x.beginPath();x.arc(0,91,1.5,0,7);x.fill();
+ x.fillStyle="rgba(226,222,214,.82)";x.font='900 8.5px "Sofia Sans Extra Condensed",Impact,sans-serif';x.textAlign="center";x.fillText("TODOROVTREND",0,110)}
+
+/* текстури от коса */
+{const mk=(w,h,f,z=1,j)=>{const c=document.createElement("canvas");c.width=w*z;c.height=h*z;const g=c.getContext("2d");g.scale(z,z);f(g,w,h);return `url(${j?c.toDataURL("image/jpeg",.92):c.toDataURL()})`};
+ const str=(g,X,Y,an,L,co,w)=>{g.strokeStyle=co;g.lineWidth=w;g.beginPath();g.moveTo(X,Y);g.quadraticCurveTo(X+Math.cos(an)*L*.6,Y+Math.sin(an)*L*.6,X+Math.cos(an+.4)*L,Y+Math.sin(an+.4)*L);g.stroke()};
+ const pal=["#050404","#0d0a0b","#171213","#241d1e","#3a3132","#6a6063"];
+ const fur=mk(1100,150,(g,w,h)=>{g.fillStyle="#0b0909";g.fillRect(0,0,w,h);for(let i=0;i<7600;i++){const X=Math.random()*w,Y=Math.random()*h,a=1.5+Math.sin(X*.0171)*.55+(Math.random()-.5)*.6,s=.5+.5*Math.sin(X*.0114*2+Y*.02);const co=pal[Math.min(5,Math.floor(Math.random()*3.4+s*2.6))];const L=16+Math.random()*20;for(const o of [-w,0,w])for(const v of [-h,0,h])if((!o||X<40||X>w-40)&&(!v||Y>h-50||Y<50))str(g,X+o,Y+v,a,L,co,1.25)}},2.4,1);
+ const clip=mk(240,480,g=>{g.translate(120,30);g.scale(1.9,1.9);drawClip(g,1)},2);
+ const s=document.createElement("style");s.textContent=`.fur{background-image:${fur}}.mow{background-image:${clip}}`;document.head.append(s)}
+
+const SV=[{id:"cut",n:"Подстригване",d:"Машинка и ножица",p:12,m:30},{id:"fade",n:"Фейд",d:"Нисък, среден или висок",p:15,m:30},{id:"combo",n:"Коса и брада",d:"Пълната визия",p:18,m:60},{id:"beard",n:"Брада",d:"Контури с бръснач",p:8,m:30},{id:"shave",n:"Бръснене",d:"Бръснач и гореща кърпа",p:10,m:30},{id:"kid",n:"Детско",d:"До 12 години",p:10,m:30}];
+const OPEN=["2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-27","2026-12-28","2026-12-29","2026-12-30"],CLOSED=["2026-12-25","2026-12-26","2026-12-31","2027-01-01"],START=540,END=1200,STEP=60;
+const DN=["нд","пн","вт","ср","чт","пт","сб"],DL=["Неделя","Понеделник","Вторник","Сряда","Четвъртък","Петък","Събота"],MN=["яну","фев","мар","апр","май","юни","юли","авг","сеп","окт","ное","дек"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),pad=n=>String(n).padStart(2,"0"),ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),hm=m=>pad(m/60|0)+":"+pad(m%60);
+let dayO={};const isOpen=d=>{const k=ymd(d);if(k in dayO)return dayO[k];return CLOSED.includes(k)?false:OPEN.includes(k)?true:d.getDay()!==0};
+$("menu").innerHTML=SV.map(s=>`<a class="r" href="#zapis" data-pick="${s.id}"><span><span class="x n" style="display:block">${s.n}</span><small>${s.d}, ${s.m}&nbsp;мин</small></span><span class="x p">${s.p} €</span><i class="fur"></i><i class="mow"></i></a>`).join("");
+{const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{{io.unobserve(e.target);e.target.style.setProperty("--dl",i*150+"ms");e.target.style.setProperty("--go",e.target.clientWidth+230+"px");requestAnimationFrame(()=>e.target.classList.add("on"))}}),{threshold:.55});document.querySelectorAll(".r").forEach(r=>io.observe(r))}
+{const now=new Date(),k=ymd(now),m=now.getHours()*60+now.getMinutes(),o=isOpen(now)&&m>=START&&m<END;$("openNow").textContent=o?"Отворено до 20:00":"Сега е затворено";
+ const sp=OPEN.includes(k)||CLOSED.includes(k),L=[["21–24 и 27–30 декември","09:00–20:00",OPEN.includes(k)],["25, 26, 31 декември, 1 януари","Почивка",CLOSED.includes(k)],["Понеделник – събота","09:00–20:00",!sp&&now.getDay()],["Неделя","Почивка",!sp&&!now.getDay()]];
+ if(k>"2027-01-01")L.splice(0,2);$("hrs").innerHTML=L.map(r=>`<div class="${r[2]?"t":""}"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}
+
+/* часове: едно решение на екран */
+let S={step:0,svc:null,date:null,time:null,name:"",phone:"",done:null,db:false},taken={},db=null,ls="",more=false;
+const daysL=()=>{const days=[],t=new Date();for(let i=0;days.length<14&&i<40;i++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);if(isOpen(d))days.push(d)}return days};
+const ML=["януари","февруари","март","април","май","юни","юли","август","септември","октомври","ноември","декември"];
+const svc=()=>SV.find(s=>s.id===S.svc),need=()=>1,sid=(d,m)=>d+"_"+hm(m).replace(":","");
+function free(d,m0){const n=new Date();for(let k=0;k<need();k++){const m=m0+k*STEP;if(m+STEP>END||taken[sid(d,m)])return false}return !(ymd(n)===d&&m0<=n.getHours()*60+n.getMinutes()+15)}
+const TT=[];for(let m=START;m<END;m+=STEP)TT.push(m);
+const anyFree=k=>TT.some(m=>free(k,m)),dt=k=>new Date(k+"T12:00:00");
+const near=k=>{const n=new Date(),q=i=>ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()+i));return k===q(0)?"Днес":k===q(1)?"Утре":""};
+const dm=k=>{const d=dt(k);return d.getDate()+" "+ML[d.getMonth()]},nice=k=>(near(k)?near(k)+", ":"")+(near(k)?DL[dt(k).getDay()].toLowerCase():DL[dt(k).getDay()])+", "+dm(k),full=k=>DL[dt(k).getDay()].toLowerCase()+", "+dm(k);
+const msg=o=>`Здравей, Георги! Искам час за ${o.s.toLowerCase()}: ${o.w}. Казвам се ${o.n}, телефон ${o.p}.`;
+const top_=(t)=>S.step?`<div class="tp"><button id="back" type="button"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L5 10l7 7"/></svg>Назад</button><span>${t}</span></div>`:"";
+const show=()=>$("panel").scrollIntoView({behavior:"smooth",block:"start"});
+function to(n){S.step=n;render();show();$("panel").focus({preventScroll:true})}
+function pick(id){S.svc=id;S.date=S.time=null;S.done=null;more=false;S.step=1;render()}
+document.querySelectorAll("[data-pick]").forEach(a=>a.onclick=e=>{e.preventDefault();pick(a.dataset.pick);show()});
+/* напомняне в телефона на клиента: iPhone получава файл за Календар, останалите отварят Google Календар */
+const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),SITE="BarberShop TodorovTrend",ADR="ул. Иван Рилски 54, Кършияка, Пловдив";
+function utc(d,m){const g=Date.parse(d+"T"+hm(m)+":00Z"),p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Sofia",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(g).map(x=>[x.type,x.value]));return new Date(2*g-Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute))}
+const zs=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,"");
+const gcal=o=>{const b=utc(o.d,o.m);return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(o.s+" при Георги")+"&dates="+zs(b)+"/"+zs(new Date(+b+o.l*6e4))+"&ctz=Europe/Sofia&location="+encodeURIComponent(ADR)+"&details="+encodeURIComponent(SITE+", тел. 0897 254 725")};
+function render(){const P=$("panel"),k=S.step+"|"+!!S.done;if(k!==ls){ls=k;P.classList.remove("in");void P.offsetWidth;P.classList.add("in")}const s=svc();
+ if(S.done){const o=S.done,m=msg(o);P.innerHTML=S.db?`<div class="ok"><span class="x">Готово!</span><p>Чакаме те в ${esc(o.w)}.<br>${esc(o.s)}, ${o.c} €.<br>Ул. „Иван Рилски“ 54, Кършияка.<br>Ако не можеш да дойдеш, обади се.</p><a class="b blue" id="rem" target="_blank" rel="noopener" href="${esc(gcal(o))}">Напомни ми на телефона</a><p id="rmsg" role="status" hidden></p><a class="b line mo" href="tel:+359897254725">Обади се</a><button class="b mo" style="background:#ddd2c4" id="again" type="button">Запази друг час</button></div>`:
+   `<div class="ok"><span class="x">Остава едно</span><p>${esc(o.s)}, ${esc(o.w)}.<br>Натисни червения бутон и изпрати съобщението на Георги. То вече е написано.</p><a class="b blue" id="vb" href="viber://chat?number=%2B359897254725&draft=${encodeURIComponent(m)}">Изпрати във Viber</a><a class="b line mo" href="tel:+359897254725">Нямам Viber, ще се обадя</a><button class="b mo" style="background:#ddd2c4" id="again" type="button">Запази друг час</button></div>`;
+  if($("vb"))$("vb").onclick=()=>{try{navigator.clipboard?.writeText(m).catch(()=>{})}catch(e){}};if($("rem"))$("rem").onclick=e=>{if(iOS&&!window.claude){e.preventDefault();location.href="/chas.ics?d="+o.d+"&t="+hm(o.m)+"&s="+S.svc;const M=$("rmsg");M.hidden=false;M.textContent="Натисни „Добави“ и си готов."}else{const M=$("rmsg");M.hidden=false;M.textContent="В календара натисни „Запазване“ и си готов."}};$("again").onclick=()=>{S={step:0,svc:null,date:null,time:null,name:S.name,phone:S.phone,done:null,db:false};render();show()}}
+ else if(!S.step){P.innerHTML=`<h3>Първо избери услуга</h3><div class="ls">${SV.map(s=>`<button class="o" type="button" data-s="${s.id}"><span>${s.n}</span><span class="x">${s.p} €</span></button>`).join("")}</div>`;P.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{pick(b.dataset.s);show()})}
+ else if(S.step===1){const L=daysL().map(ymd).filter(anyFree),V=more?L:L.slice(0,5);P.innerHTML=top_(`${s.n}, ${s.p} €`)+`<h3>Избери ден</h3><div class="ls">${V.map(k=>`<button type="button" class="o" data-d="${k}"><span>${near(k)?near(k)+", "+DL[dt(k).getDay()].toLowerCase():DL[dt(k).getDay()]}</span><small>${dm(k)}</small></button>`).join("")}</div>`+(L.length>V.length?`<button class="b line mo" id="mo" type="button">Покажи още дни</button>`:"")+(L.length?"":`<p>Няма свободни часове. Обади се на 0897 254 725.</p>`);
+  P.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{S.date=b.dataset.d;to(2)});if($("mo"))$("mo").onclick=()=>{more=true;render()}}
+ else if(S.step===2){const F=TT.filter(m=>free(S.date,m)),g=[["Сутрин",F.filter(m=>m<720)],["Следобед",F.filter(m=>m>=720&&m<1020)],["Вечер",F.filter(m=>m>=1020)]].filter(x=>x[1].length);
+  P.innerHTML=top_(nice(S.date))+`<h3>Избери час</h3>`+(g.map(([n,a])=>`<p class="gl">${n}</p><div class="ts">${a.map(m=>`<button type="button" class="o" data-t="${m}">${hm(m)}</button>`).join("")}</div>`).join("")||"<p>Този ден вече е зает. Върни се и избери друг.</p>");P.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{S.time=+b.dataset.t;to(3)})}
+ else{P.innerHTML=top_(`${s.n}, ${nice(S.date).toLowerCase()} в ${hm(S.time)}`)+`<h3>Кой ще дойде?</h3><form id="fm" novalidate><div class="f"><label for="nm">Име</label><input id="nm" autocomplete="name" value="${esc(S.name)}"></div><div class="f"><label for="ph">Телефон</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" value="${esc(S.phone)}"></div><div class="err" id="er" role="alert"></div><button class="b blue" id="go">Запази часа</button></form>`;
+  $("nm").oninput=e=>S.name=e.target.value;$("ph").oninput=e=>S.phone=e.target.value;$("fm").onsubmit=e=>{e.preventDefault();book()}}
+ const b=$("back");if(b)b.onclick=()=>to(S.step-1)}
+async function book(){const er=$("er"),go=$("go");er.textContent="";const n=S.name.trim(),p=S.phone.replace(/[^\d+]/g,"");if(n.length<2){er.textContent="Напиши името си.";$("nm").focus();return}if(p.length<9){er.textContent="Провери телефона, липсват цифри.";$("ph").focus();return}
+ const s=svc(),o={d:S.date,m:S.time,l:s.m,s:s.n,c:s.p,w:full(S.date)+" в "+hm(S.time),n,p};if(!db){S.done=o;S.db=false;render();return show()}
+ go.disabled=true;go.textContent="Запазвам";
+ try{const r=await LIVE.book({svc:s.n,price:s.p,name:n,phone:p,note:""},S.date,hm(S.time));if(r==="taken"){S.time=null;return to(2)}S.done=o;S.db=true}catch(e){S.done=o;S.db=false}render();show()}
+/* ===== Ключалка: данните на клиента се заключват в неговия телефон, отключват се само с паролата на бръснаря ===== */
+const LOCK=(()=>{const C=crypto.subtle,TE=new TextEncoder(),TD=new TextDecoder(),b64=b=>{let s="";new Uint8Array(b).forEach(x=>s+=String.fromCharCode(x));return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n)),OA={name:"RSA-OAEP",hash:"SHA-256"};let priv=null;const memo=new Map();
+const kdf=async(p,salt,use)=>C.deriveKey({name:"PBKDF2",hash:"SHA-256",salt,iterations:400000},await C.importKey("raw",TE.encode(p.normalize("NFKC")),"PBKDF2",false,["deriveKey"]),{name:"AES-GCM",length:256},false,[use]);
+const wrap=async(p,raw)=>{const s=rnd(16),iv=rnd(12);return{s:b64(s),iv:b64(iv),c:b64(await C.encrypt({name:"AES-GCM",iv},await kdf(p,s,"encrypt"),raw))}},unwrap=async(p,w)=>C.decrypt({name:"AES-GCM",iv:un(w.iv)},await kdf(p,un(w.s),"decrypt"),un(w.c));
+const use=async raw=>{priv=await C.importKey("pkcs8",raw,OA,false,["decrypt"])},norm=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,"");
+const mkCode=()=>{const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let s="";while(s.length<16){const x=rnd(1)[0];if(x<248)s+=A[x%31]}return s.match(/.{4}/g).join("-")};
+return{get open(){return !!priv},get key(){return priv},take(k){priv=k},norm,async cred(p,salt){const s=salt?un(salt):rnd(16),k=await C.importKey("raw",TE.encode(p.normalize("NFKC")),"PBKDF2",false,["deriveBits"]);return{salt:b64(s),hash:b64(await C.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:s,iterations:400000},k,256))}},shut(){priv=null;memo.clear()},
+ async create(pw){const k=await C.generateKey({...OA,modulusLength:2048,publicExponent:new Uint8Array([1,0,1])},true,["encrypt","decrypt"]),raw=await C.exportKey("pkcs8",k.privateKey),code=mkCode();return{code,norm:norm(code),vault:{p:await wrap(pw,raw),r:await wrap(norm(code),raw)},pub:{jwk:JSON.stringify(await C.exportKey("jwk",k.publicKey))},go:()=>use(raw)}},
+ async unlock(pw,v){await use(await unwrap(pw,v.p))},
+ async change(secret,byCode,pw,v){const raw=await unwrap(byCode?norm(secret):secret,byCode?v.r:v.p);const p=await wrap(pw,raw);await use(raw);return{...v,p}},
+ async seal(rec){const q=await db.doc("lock/pub").get();if(!q.exists||rec.block)return rec;const {name,phone,note,svc:sv,price,paid,...rest}=rec,pk=await C.importKey("jwk",JSON.parse(q.data().jwk),OA,false,["encrypt"]),k=rnd(32),iv=rnd(12),ak=await C.importKey("raw",k,"AES-GCM",false,["encrypt"]);return{...rest,e:{k:b64(await C.encrypt(OA,pk,k)),iv:b64(iv),c:b64(await C.encrypt({name:"AES-GCM",iv},ak,TE.encode(JSON.stringify({name,phone,note,svc:sv,price,paid}))))}}},
+ async read(d){if(!d.e)return d;if(!priv)return{...d,_l:1};if(memo.has(d.e.c))return{...d,...memo.get(d.e.c)};try{const k=await C.decrypt(OA,priv,un(d.e.k)),o=JSON.parse(TD.decode(await C.decrypt({name:"AES-GCM",iv:un(d.e.iv)},await C.importKey("raw",k,"AES-GCM",false,["decrypt"]),un(d.e.c))));memo.set(d.e.c,o);return{...d,...o}}catch(x){return{...d,name:"Не се отключва",svc:"",phone:""}}}}})();
+
+render();
+let PUB=null;db={doc:p=>({get:async()=>({exists:!!PUB,data:()=>PUB})})};
+const LIVE={async pull(){try{const r=await(await fetch("/api/free",{cache:"no-store"})).json(),k=JSON.stringify([r.slots,r.days]);PUB=r.pub;if(k!==LIVE.k){LIVE.k=k;taken={};r.slots.forEach(i=>taken[i]=1);dayO=r.days;if(!S.done&&(S.step===1||S.step===2))render()}}catch(e){}},
+ async book(rec,d,t){await LIVE.pull();if(!PUB)throw 0;const e=(await LOCK.seal(rec)).e;if(!e)throw 0;const r=await fetch("/api/book",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({date:d,time:t,e})});if(r.status===409){await LIVE.pull();taken[d+"_"+t.replace(":","")]=1;return"taken"}if(!r.ok)throw 0;LIVE.pull();return"ok"}};
+LIVE.pull();setInterval(()=>{if(!document.hidden)LIVE.pull()},20000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)LIVE.pull()});
+
+
+{let a=1,b=0,v=0;const u=()=>$("bar").classList.toggle("on",!a&&!b&&!v);new IntersectionObserver(e=>{a=e[0].isIntersecting;u()},{threshold:.25}).observe($("top"));new IntersectionObserver(e=>{v=e[0].isIntersecting;u()},{threshold:.2}).observe($("uslugi"));new IntersectionObserver(e=>{b=e[0].isIntersecting;u()},{threshold:.12}).observe($("zapis"))}
+
+</script></body></html>

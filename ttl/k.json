@@ -1,0 +1,1 @@
+{"name": "Календар TodorovTrend", "short_name": "Календар", "start_url": "/kalendar", "scope": "/kalendar", "display": "standalone", "background_color": "#f4efe6", "theme_color": "#f4efe6", "lang": "bg", "icons": [{"src": "/i2.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
