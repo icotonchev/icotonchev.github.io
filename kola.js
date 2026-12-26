@@ -18,6 +18,7 @@ var css=".vk{position:relative;padding:64px 0 56px;background:radial-gradient(90
 +".vkh{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(0,0,0,.72);border:1px solid #3a3a42;border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px;white-space:nowrap;pointer-events:none;transition:opacity .4s}"
 +".vkp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 0;padding:0;list-style:none}.vkp li{position:relative;font-weight:600;font-size:15px;color:#85858f;padding-top:12px;transition:color .3s}.vkp li::before,.vkp i{content:'';position:absolute;left:0;top:0;height:4px;border-radius:4px;width:100%;background:#26262c}.vkp i{width:0;background:var(--red2)}.vkp li.on{color:#fff}.vkp li.ok{color:#fff}.vkp li.ok i{width:100%!important;background:#2fbf71}"
 +".vkd{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;justify-content:space-between;margin-top:22px;min-height:54px}.vkd p{margin:0;font-size:18px;font-weight:600;max-width:46ch}.vkd p small{display:block;font-weight:400;font-size:15px;color:var(--mu);margin-top:4px}"
++"#vaucheri .lead,#vaucheri .gvs,#vaucheri .gvs li{color:#ececf0}#vaucheri .gst{color:#ff8587}#vaucheri .btn.ghost{background:rgba(0,0,0,.6)}"
 +".promos.p5 .promo{min-width:0}@media(min-width:1000px){.promos.p5{grid-template-columns:repeat(5,1fr)}.promos.p5 .promo{padding:20px 18px}.promos.p5 .promo b{font-size:23px}}";
 var se=document.createElement("style");se.textContent=css;document.head.appendChild(se);
 var pr=home&&home.querySelector(".promos");if(pr&&pr.children.length===5)pr.classList.add("p5");
@@ -217,18 +218,14 @@ var lw=0;function size(){var r=box.getBoundingClientRect();if(r.width&&Math.abs(
 if(window.ResizeObserver)new ResizeObserver(size).observe(box);else addEventListener("resize",size);
 if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[0].isIntersecting;t0=0;if(vis){size();run()}},{rootMargin:"80px"}).observe(box);else{vis=true}
 ui();size();
-/* ---------- червена пара в началото, зад текста ---------- */
-(function(){var ad=home&&home.querySelector(".ad"),w=ad&&ad.querySelector(".w");if(!w||RM)return;
- var c=document.createElement("canvas"),g=c.getContext("2d"),P=[],on=false,id=0,t=0,em=0,Q=1,cw=0,ch=0;c.setAttribute("aria-hidden","true");c.style.cssText="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen";ad.insertBefore(c,w);
+/* ---------- червена пара зад подаръчния ваучер (никога върху фара в началото: той е емблемата) ---------- */
+(function(){var ad=document.getElementById("vaucheri"),w=ad&&ad.querySelector(".w");if(!w||RM)return;ad.style.position="relative";ad.style.overflow="hidden";w.style.position="relative";
+ var c=document.createElement("canvas"),g=c.getContext("2d"),P=[],on=false,id=0,t=0,em=0,Q=1,cw=0,ch=0;c.setAttribute("aria-hidden","true");c.style.cssText="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 80%,transparent)";ad.insertBefore(c,w);
  function fit(){var r=ad.getBoundingClientRect();if(!r.width)return;var q=Math.min(1,760/Math.max(r.width,r.height)),a=Math.round(r.width*q),b=Math.round(r.height*q);if(a===cw&&b===ch)return;cw=c.width=a;ch=c.height=b;Q=Math.max(cw,ch)/760}
- /* фарът остава чист: намираме го върху снимката и махаме парата от него */
- var im=ad.querySelector(".i-on"),L=null,lt=-1e9;
- function lamp(n){if(!im||!im.naturalWidth)return;if(n-lt>120){lt=n;var A=ad.getBoundingClientRect(),r=im.getBoundingClientRect(),z=Math.max(r.width/im.naturalWidth,r.height/im.naturalHeight),iw=im.naturalWidth*z,ih=im.naturalHeight*z,o=getComputedStyle(im).objectPosition.split(" "),m=cw/A.width;L=[(r.left-A.left+(r.width-iw)*parseFloat(o[0])/100+iw*.56)*m,(r.top-A.top+(r.height-ih)*parseFloat(o[1])/100+ih*.655)*m,iw*.5*m,ih*.165*m]}
-  if(!L)return;g.save();g.globalAlpha=1;g.globalCompositeOperation="destination-out";g.translate(L[0],L[1]);g.scale(L[2],L[3]);var q=g.createRadialGradient(0,0,.74,0,0,1);q.addColorStop(0,"#000");q.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=q;g.fillRect(-1,-1,2,2);g.restore()}
  function add(y,l){if(!TX.length)tex();var R=(cw>ch?cw*.13:ch*.15);P.push({x:Math.random()*cw,y:y,u:(Math.random()-.5)*.5*Q,v:-(.35+Math.random()*.55)*Q,r:R*(.8+Math.random()*.8),t:TX[Math.random()*3|0],l:l,d:1/(7500+Math.random()*5000),a:Math.random()*6.3,w:(Math.random()-.5)*.0005})}
  function f(n){id=0;if(!on)return;var d=Math.min(50,n-(t||n)),k=d/16;t=n;em+=d;if(em>200&&P.length<46){em=0;add(ch*(.95+Math.random()*.1),1)}
   g.globalCompositeOperation="source-over";g.clearRect(0,0,cw,ch);g.globalCompositeOperation="screen";P=P.filter(function(p){return p.l>0});
-  P.forEach(function(p){p.u+=Math.sin(p.y*.012/Q+n*.0004+p.a)*.012*Q*k;p.u*=1-.006*k;p.x+=p.u*k;p.y+=p.v*k;p.r+=p.r*.0011*k;p.a+=p.w*d;p.l-=p.d*d;g.globalAlpha=Math.max(0,Math.min(1,(1-p.l)*7,p.l*1.8));g.save();g.translate(p.x,p.y);g.rotate(p.a);g.drawImage(p.t,-p.r*1.25,-p.r,p.r*2.5,p.r*2);g.restore()});lamp(n);go()}
+  P.forEach(function(p){p.u+=Math.sin(p.y*.012/Q+n*.0004+p.a)*.012*Q*k;p.u*=1-.006*k;p.x+=p.u*k;p.y+=p.v*k;p.r+=p.r*.0011*k;p.a+=p.w*d;p.l-=p.d*d;g.globalAlpha=Math.max(0,Math.min(1,(1-p.l)*7,p.l*1.8))*(innerWidth<700?.5:.72);g.save();g.translate(p.x,p.y);g.rotate(p.a);g.drawImage(p.t,-p.r*1.25,-p.r,p.r*2.5,p.r*2);g.restore()});go()}
  function go(){if(on&&!id)id=requestAnimationFrame(f)}
  fit();for(var i=0;i<26&&ch;i++)add(ch*(.45+Math.random()*.55),.5+Math.random()*.38);
  if(window.ResizeObserver)new ResizeObserver(fit).observe(ad);
