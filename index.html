@@ -147,7 +147,7 @@ footer{padding:28px 0 40px;color:var(--mu);font-size:14px;border-top:1px solid v
 .lb .x{top:calc(env(safe-area-inset-top,0px) + 12px);right:12px}.lb .p{left:10px;top:50%}.lb .n{right:10px;top:50%}
 .lb .c{position:absolute;top:calc(env(safe-area-inset-top,0px) + 24px);left:18px;color:#bbb;font-size:14px}
 @media(max-width:700px){.lb .p,.lb .n{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}.lb .p{left:20px}.lb .n{right:20px}.lb img{max-height:calc(100svh - 230px)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
 .tyl{font-size:18px;margin:0 0 18px}.tyd{margin:0 0 6px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px 18px}.tyd dt{color:var(--mu);font-size:14px}.tyd dd{margin:0;font-weight:600}
 .insp{background:radial-gradient(ellipse at 80% 40%,rgba(228,24,27,.12),transparent 60%),var(--bg);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
 .ig{display:grid;gap:32px;align-items:center}@media(min-width:860px){.ig{grid-template-columns:1fr 1.05fr;gap:48px}}
@@ -242,7 +242,7 @@ footer{padding:28px 0 40px;color:var(--mu);font-size:14px;border-top:1px solid v
 .pstamp{position:absolute;right:16px;bottom:64px;transform:rotate(-12deg);border:3px solid var(--red2);color:var(--red2);font:800 13px "Onest",sans-serif;padding:5px 10px;border-radius:8px;opacity:.9;animation:stamp .5s cubic-bezier(.2,.9,.3,1.6) .6s both}
 @keyframes stamp{from{opacity:0;transform:rotate(-12deg) scale(2.2)}to{opacity:.9;transform:rotate(-12deg) scale(1)}}
 .wt{grid-column:1;display:block;font-style:normal;color:#d0d0d6;font-size:13.5px;margin-top:4px}
-@media(prefers-reduced-motion:reduce){.car .hs{opacity:1;transform:none;animation:none!important}.scan{display:none}.hs::after{animation:none}}
+
 
 .ptot .tr2{padding:8px 0}.ptot .tr2 b{display:block;font-size:19px}.ptot .tr2 small{color:var(--mu);font-size:14px;font-weight:500}
 /* полирайте сами */
@@ -356,7 +356,7 @@ button.hw>div{flex:1}button.hw:active{transform:scale(.985)}
 @keyframes dpulse{50%{box-shadow:0 0 0 9px rgba(228,24,27,0)}}
 .promo.pdisc{background:#fff;color:#0a0a0b!important;box-shadow:inset 0 0 0 3px #e4181b}.promo.pdisc b{color:#e4181b}.promo.pdisc small{color:#3a3a42;opacity:1}
 .rdisc{display:flex;align-items:center;gap:12px;max-width:820px;margin:-12px 0 22px;padding:12px 16px;border-radius:14px;background:rgba(228,24,27,.12);border:1px solid rgba(228,24,27,.45);font-weight:600}.rdisc b{flex:none;background:#e4181b;color:#fff;border-radius:10px;padding:6px 10px;font-size:18px}
-@media(prefers-reduced-motion:reduce){.disc{animation:none}}
+
 .hw.ok{border-color:rgba(46,204,113,.35);background:rgba(46,204,113,.06)}.hw.ok>i{background:#2ecc71;color:#06130b}
 .hw b{display:block;font-size:16px}.hw p{margin:3px 0 0;color:var(--mu);font-size:14.5px;line-height:1.45}
 .arr{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#7360f2;color:#fff;font-size:11px;vertical-align:1px}
@@ -1828,7 +1828,7 @@ function drawPlan(){var L=$("pl");L.innerHTML="";var items=ZO.filter(function(z)
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!sh.hidden)close()});
 })();
 (function(){var AL=[["Боя преди полиране: холограми и драскотини","Боя след полиране"],["Интериор на Honda преди почистване","Интериор на Honda след почистване"]];
-var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var RM=false;
 [].forEach.call(document.querySelectorAll(".ba"),function(B){var F=B.querySelector(".baf"),b0=F.querySelector(".b0"),b1=F.querySelector(".b1"),H=F.querySelector(".bh"),L=F.querySelector(".blamp"),rg=F.querySelector(".br"),S=F.dataset.s.split(","),A=F.dataset.a.split(","),pos=50,mode="s",lx=.5,ly=.5,pair=0,vis=false,drag=false,hold=0,ph=0,last=0,raf=0;
  /* сцени: плъзгач 7 с, лампа 7 с, после следващата снимка */
  var SC=7000;
@@ -1882,7 +1882,7 @@ var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
  $$("obook").addEventListener("click",function(){try{if(typeof setCat==="function"){setCat("s");var it=SV.s[0][1];st.dsel={0:1};st.dsels.s=st.dsel;drawOpts();dsync()}}catch(e){}});
  calc()})();
 (function(){var a=document.getElementById("abvb");if(!a)return;a.href="viber://chat?number=%2B359894737402&draft="+encodeURIComponent("Здравейте! Искам абонамент „Поддръжка интериор“ (70 € на месец).\nИме: \nКола: ")})();
-(function(){[].forEach.call(document.querySelectorAll(".rain .rbox"),function(box){var cv=box.querySelector("canvas"),ctx=cv.getContext("2d"),W=0,H=0,K=1,dpr=1,vis=false,raf=0,last=0,acc=0,L=[],R=[],FX=[],GT=[],clk=0,RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function(){[].forEach.call(document.querySelectorAll(".rain .rbox"),function(box){var cv=box.querySelector("canvas"),ctx=cv.getContext("2d"),W=0,H=0,K=1,dpr=1,vis=false,raf=0,last=0,acc=0,L=[],R=[],FX=[],GT=[],clk=0,RM=false;
  function size(){var r=box.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;K=Math.max(.7,W/420);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
  function rnd(a,b){return a+Math.random()*(b-a)}
  function drop(x,y){var r=rnd(1.6,3.6)*K;if(x<W/2)land(L,x,y,r*2.1,true);else landR(x,y,r);FX.push({x:x,y:y,t:0})}
@@ -1958,7 +1958,7 @@ var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
  S.querySelector("i").textContent=s[1];S.querySelector("b").textContent=s[2];S.querySelector("span").textContent=s[3];var a=S.querySelector("a");a.href=s[4];a.textContent=s[5];
  S.querySelector(".sx").onclick=function(){S.hidden=true;try{localStorage.setItem(key,"1")}catch(e){}};S.hidden=false})();
 
-(function(){var R=matchMedia("(prefers-reduced-motion: reduce)").matches;qa("[data-lamp]").forEach(function(L){var last=0,vis=false,t0=performance.now(),tx=.55,ty=.5,cx=.55,cy=.5,game=L.hasAttribute("data-game"),found=0;
+(function(){var R=false;qa("[data-lamp]").forEach(function(L){var last=0,vis=false,t0=performance.now(),tx=.55,ty=.5,cx=.55,cy=.5,game=L.hasAttribute("data-game"),found=0;
  var PTS=game?[[.28,.3,"Холограми"],[.7,.42,"Микродраскотини"],[.42,.76,"Следи от миене"]]:[];
  function at(x,y){var r=L.getBoundingClientRect();tx=(x-r.left)/r.width;ty=(y-r.top)/r.height;last=performance.now();L.classList.add("used")}
  L.addEventListener("pointermove",function(e){at(e.clientX,e.clientY)});L.addEventListener("pointerdown",function(e){at(e.clientX,e.clientY)});
@@ -1973,7 +1973,7 @@ var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
  p.onclick=function(){window.GAME_ON=true;var g0=$("g0"),g1=$("g1");g0.classList.add("gone");g1.hidden=false;setTimeout(function(){g0.hidden=true;var m=innerWidth<900;(m?g1.querySelector(".lamp"):g1).scrollIntoView({behavior:"smooth",block:m?"center":"start"})},250)};
  s.onclick=function(){var g0=$("g0");g0.classList.add("gone");setTimeout(function(){g0.hidden=true},300)}})();
 
-(function(){var A=document.querySelector(".ad");if(!A)return;var on=function(){A.classList.add("go")};var im=A.querySelector(".i-on");if(matchMedia("(prefers-reduced-motion: reduce)").matches){A.classList.add("soft")}
+(function(){var A=document.querySelector(".ad");if(!A)return;var on=function(){A.classList.add("go")};var im=A.querySelector(".i-on");if(false){A.classList.add("soft")}
  if(im&&im.complete&&im.naturalWidth)setTimeout(on,150);else if(im){im.addEventListener("load",function(){setTimeout(on,150)});im.addEventListener("error",on)}setTimeout(on,3000)})();
 
 
@@ -1993,4 +1993,4 @@ var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(n.getMonth()===11&&dd>0)c.textContent="🎄 До Коледа остават "+dd+(dd===1?" ден":" дни")})();
 window.addEventListener("hashchange",route);route();
 </script>
-<script src="kola.js?v=6"></script></body></html>
+<script src="kola.js?v=7"></script></body></html>
